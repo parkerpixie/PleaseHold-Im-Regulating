@@ -1,0 +1,18 @@
+{
+  "name": "Hold Please, I’m Regulating",
+  "short_name": "Hold Please",
+  "description": "A tiny survival app for getting through the loud part.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff6e7",
+  "theme_color": "#461a45",
+  "icons": [
+    {
+      "src": "assets/hold-please-brain.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
