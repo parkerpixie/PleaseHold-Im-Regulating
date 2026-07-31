@@ -1,48 +1,38 @@
-name: Sync Horizontal Spirit Animal Cards
+name: Install Spirit Animal Card Pack
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
+      - 'spirit-animal-cards-pack.zip'
       - '.github/workflows/sync-oracle-cards.yml'
 
 permissions:
   contents: write
 
 jobs:
-  sync:
+  install-card-pack:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out Hold Please
+      - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          path: app
 
-      - name: Check out Morning Intelligence card library
-        uses: actions/checkout@v4
-        with:
-          repository: parkerpixie/morning-intelligence-report
-          path: source
-
-      - name: Copy only horizontal bullet-point reflection cards
+      - name: Unpack the correct horizontal card set
         run: |
-          rm -rf app/assets/spirit-animal-cards
-          mkdir -p app/assets/spirit-animal-cards
-          cp source/assets/oracle/reflections/*.webp app/assets/spirit-animal-cards/
-          jq '[.reflection_cards[] | {animal, message, path: ("assets/spirit-animal-cards/" + (.image | split("/") | last))}]' \
-            source/assets/oracle/oracle-manifest.json \
-            > app/assets/spirit-animal-cards/cards.json
+          test -f spirit-animal-cards-pack.zip
+          rm -rf assets/spirit-animal-cards
+          mkdir -p assets/spirit-animal-cards
+          unzip -o spirit-animal-cards-pack.zip -d assets/spirit-animal-cards
 
-      - name: Commit copied cards
-        working-directory: app
+      - name: Commit installed cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/spirit-animal-cards
           if git diff --cached --quiet; then
-            echo "Spirit animal cards are already current."
+            echo "Spirit animal cards are already installed."
           else
-            git commit -m "Publish horizontal spirit animal cards"
+            git commit -m "Install correct spirit animal card images"
             git push
           fi
