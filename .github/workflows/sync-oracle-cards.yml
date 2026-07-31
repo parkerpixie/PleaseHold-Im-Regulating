@@ -1,46 +1,13 @@
-name: Sync Oracle Cards
+name: Sync Horizontal Oracle Reflection Cards
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/sync-oracle-cards.yml'
 
 permissions:
   contents: write
 
 jobs:
-  sync:
+  paused:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out Hold Please
-        uses: actions/checkout@v4
-        with:
-          path: app
-
-      - name: Check out Morning Intelligence cards
-        uses: actions/checkout@v4
-        with:
-          repository: parkerpixie/morning-intelligence-report
-          path: source
-
-      - name: Copy horizontal oracle cards and manifest
-        run: |
-          mkdir -p app/assets/oracle/oracle
-          cp source/assets/oracle/oracle/*-front.webp app/assets/oracle/oracle/
-          cp source/assets/oracle/oracle/*-back.webp app/assets/oracle/oracle/
-          cp source/assets/oracle/oracle-manifest.json app/assets/oracle/oracle-manifest.json
-
-      - name: Commit copied cards
-        working-directory: app
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/oracle
-          if git diff --cached --quiet; then
-            echo "Oracle cards are already current."
-          else
-            git commit -m "Copy horizontal oracle cards"
-            git push
-          fi
+      - run: echo "Paused until the exact horizontal bullet-point card folder is confirmed."
