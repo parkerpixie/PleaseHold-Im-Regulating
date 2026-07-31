@@ -1,13 +1,48 @@
-name: Sync Horizontal Oracle Reflection Cards
+name: Sync Horizontal Spirit Animal Cards
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-oracle-cards.yml'
 
 permissions:
   contents: write
 
 jobs:
-  paused:
+  sync:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Paused until the exact horizontal bullet-point card folder is confirmed."
+      - name: Check out Hold Please
+        uses: actions/checkout@v4
+        with:
+          path: app
+
+      - name: Check out Morning Intelligence card library
+        uses: actions/checkout@v4
+        with:
+          repository: parkerpixie/morning-intelligence-report
+          path: source
+
+      - name: Copy only horizontal bullet-point reflection cards
+        run: |
+          rm -rf app/assets/spirit-animal-cards
+          mkdir -p app/assets/spirit-animal-cards
+          cp source/assets/oracle/reflections/*.webp app/assets/spirit-animal-cards/
+          jq '[.reflection_cards[] | {animal, message, path: ("assets/spirit-animal-cards/" + (.image | split("/") | last))}]' \
+            source/assets/oracle/oracle-manifest.json \
+            > app/assets/spirit-animal-cards/cards.json
+
+      - name: Commit copied cards
+        working-directory: app
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/spirit-animal-cards
+          if git diff --cached --quiet; then
+            echo "Spirit animal cards are already current."
+          else
+            git commit -m "Publish horizontal spirit animal cards"
+            git push
+          fi
