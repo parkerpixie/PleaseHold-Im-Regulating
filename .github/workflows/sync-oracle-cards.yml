@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'spirit-animal-cards-pack.zip'
+      - 'assets/spirit-animal-cards/spirit-animal-cards-pack.zip'
       - '.github/workflows/sync-oracle-cards.yml'
 
 permissions:
@@ -20,10 +20,11 @@ jobs:
 
       - name: Unpack the correct horizontal card set
         run: |
-          test -f spirit-animal-cards-pack.zip
+          test -f assets/spirit-animal-cards/spirit-animal-cards-pack.zip
+          cp assets/spirit-animal-cards/spirit-animal-cards-pack.zip /tmp/spirit-animal-cards-pack.zip
           rm -rf assets/spirit-animal-cards
           mkdir -p assets/spirit-animal-cards
-          unzip -o spirit-animal-cards-pack.zip -d assets/spirit-animal-cards
+          unzip -o /tmp/spirit-animal-cards-pack.zip -d assets/spirit-animal-cards
 
       - name: Commit installed cards
         run: |
