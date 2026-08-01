@@ -14,7 +14,7 @@
     *{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 8% 7%,#ee7d7028,transparent 26rem),radial-gradient(circle at 93% 20%,#48aaa42c,transparent 30rem),linear-gradient(#fffaf2,#f3e6d7);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
     a{color:var(--p2)} .shell{width:min(1060px,calc(100% - 22px));margin:auto;padding:32px 0 45px}
     .hero{display:grid;grid-template-columns:minmax(270px,440px) 1fr;gap:42px;align-items:center}
-    .hero img{width:100%;border-radius:31%;box-shadow:0 25px 65px #35143848;transform:rotate(-1deg)}
+    .hero img{width:100%;border-radius:24px;box-shadow:0 25px 65px #35143848;transform:none}
     .eyebrow,.kicker{margin:0 0 9px;color:var(--t);font-size:.75rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
     h1,h2,h3{font-family:Georgia,serif;color:var(--p)} h1{margin:0;font-size:clamp(3rem,7vw,6rem);line-height:.91;letter-spacing:-.055em} h1 span{color:var(--p2)}
     .hero-copy>p:not(.eyebrow){color:var(--muted);font-size:1.18rem} .button,.secondary{border:0;border-radius:999px;padding:14px 20px;font-weight:850;cursor:pointer}
@@ -43,7 +43,7 @@
 <body>
   <main class="shell">
     <header class="hero">
-      <img src="assets/hold-please-brain.svg" alt="A cheerful woman brain wearing a customer support headset beside the words Hold Please, I’m Regulating.">
+      <img src="assets/bside-header.svg" alt="A retro woman brain radio host beside the words Don’t Panic. It’s Just the B-Side.">
       <div class="hero-copy">
         <p class="eyebrow">THE MENTAL SUPPORT DESK IS OPEN</p>
         <h1>Hold Please,<br><span>I’m Regulating.</span></h1>
@@ -53,133 +53,26 @@
       </div>
     </header>
 
-    <section class="panel">
-      <div class="heading">
-        <div>
-          <p class="kicker">PEACE IS CURRENTLY IN TRANSIT</p>
-          <h2>Get us to Labor Day weekend</h2>
-        </div>
-        <span class="pill">● actively surviving</span>
-      </div>
-      <div class="count">
-        <div><strong id="d">00</strong><span>days</span></div>
-        <div><strong id="h">00</strong><span>hours</span></div>
-        <div><strong id="m">00</strong><span>minutes</span></div>
-        <div class="sec"><strong id="s">00</strong><span>seconds</span></div>
-      </div>
-      <p class="note" id="target"></p>
-    </section>
+    <section class="panel"><div class="heading"><div><p class="kicker">PEACE IS CURRENTLY IN TRANSIT</p><h2>Get us to Labor Day weekend</h2></div><span class="pill">● actively surviving</span></div><div class="count"><div><strong id="d">00</strong><span>days</span></div><div><strong id="h">00</strong><span>hours</span></div><div><strong id="m">00</strong><span>minutes</span></div><div class="sec"><strong id="s">00</strong><span>seconds</span></div></div><p class="note" id="target"></p></section>
 
-    <section class="panel">
-      <div class="heading">
-        <div>
-          <p class="kicker">TODAY’S TINY PIECE OF DIRECTION</p>
-          <h2>Pick a card to guide your day</h2>
-        </div>
-        <span style="font-size:3rem;color:var(--c)">☾</span>
-      </div>
-      <div class="card-wrap" id="cardWrap" role="button" tabindex="0" aria-label="Open card full screen">
-        <img id="card" alt="">
-        <b id="loading" class="loading">Shuffling the tiny universe…</b>
-      </div>
-      <p class="enlarge-note">↗ Tap card to view bigger, then rotate your phone</p>
-      <div class="card-info">
-        <div>
-          <p class="kicker" id="label">Today’s card</p>
-          <h3 id="title">Loading…</h3>
-          <p id="guide">Please hold while the regulation department locates your animal wisdom.</p>
-        </div>
-        <button id="new" class="secondary">✦ Pick a new card</button>
-      </div>
-      <div class="credit">
-        <strong>Card note:</strong> I created these images with the help of AI, but the words are mine, inspired by the <a href="https://www.amazon.com/Spirit-Animal-Oracle-68-Card-Guidebook/dp/1401952798/ref=sr_1_1?channelId=500&clpRedir=Y&dib=eyJ2IjoiMSJ9.vMwZ6tBkMinGVqsykwy8TbYZH6MQlhS6ln0wQgbg3mtCOm84Svoi5eW5bvXNasqg1dxAkyTUryrcmetAeDxnTAt-T3IufkTEaV7F-Roset99awbPo0r1l9fnOovYlH8-wLjoEd9Q51QcjQ76o8ySdc4vYWYTmZuLRKpb0T0d1qR2rgr8Ed4ZkYZFFzCZoVncNroZXKff6pmx6jEZWz55UD1qYF-CEur6sn2qchIdfarfku_tWrUGQobfimZWJEvc6qZNuUmq1B6yv04x9ghquTbzkiwXMC3ul47UNnqveZY.YS4E5QBa6Fs23bgX3RxhXv6RrtJp5zEpWuKbGJOlNBo&dib_tag=se&keywords=spirit+animal+oracle+deck&plpRedirect=mhFallback&qid=1785466711&sr=8-1" target="_blank" rel="noopener noreferrer">Spirit Animal Oracle Deck</a>. I <strong>highly recommend</strong> it — Heidi has them and uses them too.
-      </div>
-    </section>
+    <section class="panel"><div class="heading"><div><p class="kicker">TODAY’S TINY PIECE OF DIRECTION</p><h2>Pick a card to guide your day</h2></div><span style="font-size:3rem;color:var(--c)">☾</span></div><div class="card-wrap" id="cardWrap" role="button" tabindex="0" aria-label="Open card full screen"><img id="card" alt=""><b id="loading" class="loading">Shuffling the tiny universe…</b></div><p class="enlarge-note">↗ Tap card to view bigger, then rotate your phone</p><div class="card-info"><div><p class="kicker" id="label">Today’s card</p><h3 id="title">Loading…</h3><p id="guide">Please hold while the regulation department locates your animal wisdom.</p></div><button id="new" class="secondary">✦ Pick a new card</button></div><div class="credit"><strong>Card note:</strong> I created these images with the help of AI, but the words are mine, inspired by the <a href="https://www.amazon.com/Spirit-Animal-Oracle-68-Card-Guidebook/dp/1401952798/ref=sr_1_1?channelId=500&clpRedir=Y&dib=eyJ2IjoiMSJ9.vMwZ6tBkMinGVqsykwy8TbYZH6MQlhS6ln0wQgbg3mtCOm84Svoi5eW5bvXNasqg1dxAkyTUryrcmetAeDxnTAt-T3IufkTEaV7F-Roset99awbPo0r1l9fnOovYlH8-wLjoEd9Q51QcjQ76o8ySdc4vYWYTmZuLRKpb0T0d1qR2rgr8Ed4ZkYZFFzCZoVncNroZXKff6pmx6jEZWz55UD1qYF-CEur6sn2qchIdfarfku_tWrUGQobfimZWJEvc6qZNuUmq1B6yv04x9ghquTbzkiwXMC3ul47UNnqveZY.YS4E5QBa6Fs23bgX3RxhXv6RrtJp5zEpWuKbGJOlNBo&dib_tag=se&keywords=spirit+animal+oracle+deck&plpRedirect=mhFallback&qid=1785466711&sr=8-1" target="_blank" rel="noopener noreferrer">Spirit Animal Oracle Deck</a>. I <strong>highly recommend</strong> it — Heidi has them and uses them too.</div></section>
 
-    <section class="reset">
-      <p class="kicker">WHEN EVERYTHING IS TOO EVERYTHING</p>
-      <h2>Interrupt the spiral before it writes the sequel.</h2>
-      <p>Put both feet on the floor. Press the button. Nothing else is required for the next thirty seconds.</p>
-      <button id="reset" class="reset-btn"><span>↺</span>Emergency Reset</button>
-    </section>
-
-    <footer>
-      <p>Built for Michelle and Jen, two quick little ADHD brains surviving the loud part together.</p>
-      <small>No logins. No tracking. No productivity pageant.</small>
-    </footer>
+    <section class="reset"><p class="kicker">WHEN EVERYTHING IS TOO EVERYTHING</p><h2>Interrupt the spiral before it writes the sequel.</h2><p>Put both feet on the floor. Press the button. Nothing else is required for the next thirty seconds.</p><button id="reset" class="reset-btn"><span>↺</span>Emergency Reset</button></section>
+    <footer><p>Built for Michelle and Jen, two quick little ADHD brains surviving the loud part together.</p><small>No logins. No tracking. No productivity pageant.</small></footer>
   </main>
 
   <dialog id="cardViewer" class="card-viewer"><div class="viewer-inner"><button id="viewerClose" class="viewer-close" aria-label="Close enlarged card">×</button><img id="viewerImage" alt=""><div class="viewer-tip">Rotate your phone sideways for the full card</div></div></dialog>
-  <dialog id="resetModal">
-    <form method="dialog" class="modal">
-      <button class="close" value="close">×</button>
-      <p class="kicker">PLEASE HOLD</p>
-      <h2>Your crisis has been transferred to the Regulation Department.</h2>
-      <div class="orb-space"><div class="orb">breathe</div></div>
-      <blockquote><p id="quote"></p><cite id="author">Regulation Department</cite></blockquote>
-      <div class="actions"><button type="button" id="another" class="secondary">Another reset note</button><button value="close" class="button">I’m back-ish</button></div>
-    </form>
-  </dialog>
-
-  <dialog id="installModal">
-    <form method="dialog" class="modal">
-      <button class="close" value="close">×</button>
-      <p class="kicker">KEEP SUPPORT WITHIN THUMB’S REACH</p>
-      <h2>Save Hold Please like a regular app</h2>
-      <div class="tabs"><button type="button" class="tab active" data-device="android">Android</button><button type="button" class="tab" data-device="iphone">iPhone</button></div>
-      <ol id="android"><li>Open this page in <strong>Chrome</strong>.</li><li>Tap the <strong>three-dot menu</strong>.</li><li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong> or <strong>Add</strong>.</li></ol>
-      <ol id="iphone" class="hidden"><li>Open this page in <strong>Safari</strong>.</li><li>Tap the <strong>Share</strong> icon.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>
-      <p class="tip">Once installed, it opens in its own window and still works when the internet is being emotionally unavailable.</p>
-      <button value="close" class="button" style="width:100%">Got it</button>
-    </form>
-  </dialog>
+  <dialog id="resetModal"><form method="dialog" class="modal"><button class="close" value="close">×</button><p class="kicker">PLEASE HOLD</p><h2>Your crisis has been transferred to the Regulation Department.</h2><div class="orb-space"><div class="orb">breathe</div></div><blockquote><p id="quote"></p><cite id="author">Regulation Department</cite></blockquote><div class="actions"><button type="button" id="another" class="secondary">Another reset note</button><button value="close" class="button">I’m back-ish</button></div></form></dialog>
+  <dialog id="installModal"><form method="dialog" class="modal"><button class="close" value="close">×</button><p class="kicker">KEEP SUPPORT WITHIN THUMB’S REACH</p><h2>Save Hold Please like a regular app</h2><div class="tabs"><button type="button" class="tab active" data-device="android">Android</button><button type="button" class="tab" data-device="iphone">iPhone</button></div><ol id="android"><li>Open this page in <strong>Chrome</strong>.</li><li>Tap the <strong>three-dot menu</strong>.</li><li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong> or <strong>Add</strong>.</li></ol><ol id="iphone" class="hidden"><li>Open this page in <strong>Safari</strong>.</li><li>Tap the <strong>Share</strong> icon.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol><p class="tip">Once installed, it opens in its own window and still works when the internet is being emotionally unavailable.</p><button value="close" class="button" style="width:100%">Got it</button></form></dialog>
 
 <script>
-const notes=[
-  'This feeling is loud. It is not necessarily accurate, permanent, or in charge.',
-  'You are not required to solve the entire situation while your nervous system is sounding every alarm.',
-  'Shrink the horizon. What would make the next ten minutes safer, softer, or more honest?',
-  'A reset is not avoidance. It is choosing not to hand the steering wheel to panic.',
-  'Your brain has submitted a dramatic proposal. You are allowed to table it until after a snack.',
-  'Please hold. Catastrophizing is experiencing unusually high call volume.'
-];
-const $=x=>document.querySelector(x);
-const targetTime=new Date('2026-09-04T16:00:00-05:00').getTime();
-let cards=[]; let current=0;
+const notes=['This feeling is loud. It is not necessarily accurate, permanent, or in charge.','You are not required to solve the entire situation while your nervous system is sounding every alarm.','Shrink the horizon. What would make the next ten minutes safer, softer, or more honest?','A reset is not avoidance. It is choosing not to hand the steering wheel to panic.','Your brain has submitted a dramatic proposal. You are allowed to table it until after a snack.','Please hold. Catastrophizing is experiencing unusually high call volume.'];
+const $=x=>document.querySelector(x),targetTime=new Date('2026-09-04T16:00:00-05:00').getTime();let cards=[],current=0;
 function tick(){let n=Math.max(0,Math.floor((targetTime-Date.now())/1000));$('#d').textContent=String(Math.floor(n/86400)).padStart(2,'0');$('#h').textContent=String(Math.floor(n%86400/3600)).padStart(2,'0');$('#m').textContent=String(Math.floor(n%3600/60)).padStart(2,'0');$('#s').textContent=String(n%60).padStart(2,'0');$('#target').textContent=n?'Friday, September 4, 2026 at 4:00 PM Central':'WE MADE IT. Labor Day weekend has arrived.'}
-function hash(v){let h=0;for(const c of v)h=((h<<5)-h+c.charCodeAt(0))|0;return Math.abs(h)}
-function randomExcept(max, avoid){if(max<2) return 0; let n=avoid; while(n===avoid) n=Math.floor(Math.random()*max); return n;}
-function renderCard(i,label='Today’s card'){
-  if(!cards.length) return;
-  current=i; const card=cards[i]; const img=$('#card');
-  $('#label').textContent=label; $('#title').textContent=card.animal; $('#guide').textContent=card.message || 'Take what you need from today’s animal wisdom.';
-  $('#loading').hidden=false; img.classList.remove('show');
-  img.onload=()=>{$('#loading').hidden=true; img.classList.add('show');};
-  img.onerror=()=>{$('#loading').hidden=false; $('#loading').textContent='Card image missing. Please hold.';};
-  img.alt=`${card.animal} guidance card`;
-  img.src=card.path;
-}
-async function loadCards(){
-  const res=await fetch('assets/spirit-animal-cards/cards.json',{cache:'no-store'});
-  if(!res.ok) throw new Error('Card list failed to load');
-  cards=await res.json();
-  const dateKey=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());
-  renderCard(hash(dateKey)%cards.length);
-}
-const openViewer=()=>{const src=$('#card').src;if(!src)return;$('#viewerImage').src=src;$('#viewerImage').alt=$('#card').alt;$('#cardViewer').showModal()};
-$('#cardWrap').addEventListener('click',openViewer);
-$('#cardWrap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openViewer()}});
-$('#viewerClose').addEventListener('click',()=>$('#cardViewer').close());
-$('#cardViewer').addEventListener('click',e=>{if(e.target===$('#cardViewer'))$('#cardViewer').close()});
-$('#new').addEventListener('click',()=>renderCard(randomExcept(cards.length,current),'The card you picked'));
-$('#reset').addEventListener('click',()=>{ $('#quote').textContent='“'+notes[Math.floor(Math.random()*notes.length)]+'”'; $('#resetModal').showModal();});
-$('#another').addEventListener('click',()=>{ $('#quote').textContent='“'+notes[Math.floor(Math.random()*notes.length)]+'”';});
-const installBtn=$('#install'),help=$('#help'),installModal=$('#installModal'); let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(); deferredPrompt=e; installBtn.classList.remove('hidden');});
-installBtn.addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt(); deferredPrompt=null; installBtn.classList.add('hidden');} else installModal.showModal();});
-help.addEventListener('click',()=>installModal.showModal());
-document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); tab.classList.add('active'); const iphone=$('#iphone'), android=$('#android'); if(tab.dataset.device==='iphone'){iphone.classList.remove('hidden'); android.classList.add('hidden');} else {android.classList.remove('hidden'); iphone.classList.add('hidden');}}));
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));}
-tick(); setInterval(tick,1000); loadCards().catch(()=>{$('#loading').textContent='Could not load cards yet. Please hold.';});
+function hash(v){let h=0;for(const c of v)h=((h<<5)-h+c.charCodeAt(0))|0;return Math.abs(h)}function randomExcept(max,avoid){if(max<2)return 0;let n=avoid;while(n===avoid)n=Math.floor(Math.random()*max);return n}
+function renderCard(i,label='Today’s card'){if(!cards.length)return;current=i;const card=cards[i],img=$('#card');$('#label').textContent=label;$('#title').textContent=card.animal;$('#guide').textContent=card.message||'Take what you need from today’s animal wisdom.';$('#loading').hidden=false;img.classList.remove('show');img.onload=()=>{$('#loading').hidden=true;img.classList.add('show')};img.onerror=()=>{$('#loading').hidden=false;$('#loading').textContent='Card image missing. Please hold.'};img.alt=`${card.animal} guidance card`;img.src=card.path}
+async function loadCards(){const res=await fetch('assets/spirit-animal-cards/cards.json',{cache:'no-store'});if(!res.ok)throw new Error('Card manifest failed to load');cards=await res.json();const dateKey=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());renderCard(hash(dateKey)%cards.length)}
+const openViewer=()=>{const src=$('#card').src;if(!src)return;$('#viewerImage').src=src;$('#viewerImage').alt=$('#card').alt;$('#cardViewer').showModal()};$('#cardWrap').addEventListener('click',openViewer);$('#cardWrap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openViewer()}});$('#viewerClose').addEventListener('click',()=>$('#cardViewer').close());$('#cardViewer').addEventListener('click',e=>{if(e.target===$('#cardViewer'))$('#cardViewer').close()});$('#new').addEventListener('click',()=>renderCard(randomExcept(cards.length,current),'The card you picked'));$('#reset').addEventListener('click',()=>{$('#quote').textContent='“'+notes[Math.floor(Math.random()*notes.length)]+'”';$('#resetModal').showModal()});$('#another').addEventListener('click',()=>{$('#quote').textContent='“'+notes[Math.floor(Math.random()*notes.length)]+'”'});
+const installBtn=$('#install'),help=$('#help'),installModal=$('#installModal');let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.classList.remove('hidden')});installBtn.addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;installBtn.classList.add('hidden')}else installModal.showModal()});help.addEventListener('click',()=>installModal.showModal());document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');const iphone=$('#iphone'),android=$('#android');if(tab.dataset.device==='iphone'){iphone.classList.remove('hidden');android.classList.add('hidden')}else{android.classList.remove('hidden');iphone.classList.add('hidden')}}));if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}))}tick();setInterval(tick,1000);loadCards().catch(()=>{$('#loading').textContent='Could not load cards yet. Please hold.'});
 </script>
 </body></html>
